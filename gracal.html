@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background-color: #C7E1BA;
+            font-family: 'Trebuchet MS', sans-serif;
+            color: azure;
+            margin: 0;
+            min-width: 250px;
+        }
+
+        .topnav {
+            overflow: hidden;
+            background-color: #397249;
+            opacity: 0.57;
+        }
+
+        .topnav a {
+            float: left;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 20px 80px;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .topnav a:hover {
+            background-color: #D1B18B87;
+            color: black;
+        }
+
+        .topnav a.active {
+            background-color: #C7E1BA;
+            color: brown;
+        }
+
+        input[type="number"] {
+            width: 60px;
+        }
+
+        #courseList {
+            padding-top: 200px;
+            margin-top: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #intro {
+            display: block;
+            background-color: #52755c;
+            padding-top: 100px;
+            padding-left: 70px;
+            padding-bottom: 70px;
+            font-size: 50px;
+        }
+
+        #intro button{
+            display: block;
+            color: azure;
+            margin-top: 20px;
+            margin-left: 20px;
+            margin-right: auto;
+            font-size: 20px;
+            background-color: #6a9175;
+            opacity: 0.80;
+            border: 10px brown;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        #intro button:hover {
+            margin-left: 20px;
+            margin-right: 20px;
+            font-size: 20px;
+            background-color: #295c39;
+            opacity: 0.80;
+            border: 10px brown;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        #WAM {
+            font-size: 30px;
+            padding-left: 70px;
+            color: #397249;
+        }
+
+        #list {
+            font-size: 20px;
+            padding-left: 70px;
+            width: 100%;
+        }
+
+        #list th{
+            padding-top: 10px;
+            padding-bottom: 20px;
+            padding-left: 30px;
+            padding-right: 200px;
+            background-color: #6a9175;
+        }
+
+        #list td{
+            padding-top: 10px;
+            padding-bottom: 20px;
+            padding-left: 30px;
+            padding-right: 200px;
+            background-color: #a0c1a9;
+        }
+
+        h2{
+            color: #397249;
+        }
+    </style>
+
+    <title>Dinokit</title>
+
+</head>
+
+<body>
+    <div class="topnav">
+        <a href="home.html">Home</a>
+        <a href="timer.html">Timer</a>
+        <a href="todo.html">To-do</a>
+        <a class="active" href='gracal.html'>Grade Calculator</a>
+        <a href="custom.html">Customise</a>
+    </div>
+    <div id="intro">
+        <label for="courseName">Course Name:</label>
+        <input type="text" id="courseName">
+        <label for="credit">Credit:</label>
+        <input type="number" id="credit" step="0.5">
+        <label for="grade">Grade (0-100):</label>
+        <input type="number" id="grade" min="0" max="100">
+        <button onclick="addCourse()">Add Course</button>
+    </div>
+    <div id="WAM">
+        <h2>Weighted Average Mark (WAM): <span id="wam">0.00</span></h2>
+    </div>
+    <div id="list">
+        <h2>Course List:</h2>
+        <table>
+            <tr>
+                <th>Course Name</th>
+                <th>Credit</th>
+                <th>Grade</th>
+            </tr>
+            <tbody id="courseList"></tbody>
+        </table>
+    </div>
+
+    <script>
+        const courses = [];
+
+        function calculateWAM() {
+            let totalWeightedGrade = 0;
+            let totalCredits = 0;
+
+            for (const course of courses) {
+                totalWeightedGrade += course.grade * course.credit;
+                totalCredits += course.credit;
+            }
+
+            const wam = totalWeightedGrade / totalCredits;
+            return wam.toFixed(2);
+        }
+
+        function addCourse() {
+            const courseName = document.getElementById('courseName').value;
+            const credit = parseFloat(document.getElementById('credit').value);
+            const grade = parseFloat(document.getElementById('grade').value);
+
+            if (!isNaN(credit) && !isNaN(grade)) {
+                const course = {
+                    name: courseName,
+                    credit: credit,
+                    grade: grade
+                };
+
+                courses.push(course);
+
+                document.getElementById('courseName').value = '';
+                document.getElementById('credit').value = '';
+                document.getElementById('grade').value = '';
+
+                document.getElementById('wam').textContent = calculateWAM();
+                updateCourseList();
+            }
+        }
+
+        function updateCourseList() {
+            const courseList = document.getElementById('courseList');
+            courseList.innerHTML = '';
+
+            for (const course of courses) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+        <td>${course.name}</td>
+        <td>${course.credit}</td>
+        <td>${course.grade}</td>
+    `;
+                courseList.appendChild(row);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

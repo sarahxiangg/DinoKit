@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background-color: #C7E1BA;
+            font-family: 'Trebuchet MS', sans-serif;
+            margin: 0;
+            min-width: 250px;
+        }
+
+        .topnav {
+            overflow: hidden;
+            background-color: #397249;
+            opacity: 0.57;
+        }
+
+        .topnav a {
+            float: left;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 20px 80px;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .topnav a:hover {
+            background-color: #D1B18B87;
+            color: black;
+        }
+
+        .topnav a.active {
+            background-color: #C7E1BA;
+            color: brown;
+        }
+
+        .button {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 80px;
+            background-color: #397249;
+            opacity: 0.80;
+            border: 10px brown;
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        #timer-container button:hover {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 80px;
+            background-color: #044719;
+            opacity: 0.80;
+            border: 10px brown;
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        #timer-container {
+            padding-top: 50px;
+            text-align: center;
+            font-size: 300px;
+            color: black;
+            opacity: 0.6;
+            margin: 0;
+        }
+
+        .center {
+            display: block;
+            margin-left: auto;
+            margin-right: 20px;
+            width: 38%;
+            opacity: 1;
+        }
+    </style>
+
+    <title>Dinokit</title>
+    <script>
+        var timerInterval;
+        var timerRunning = false;
+
+        function startTimer() {
+            var duration = 25 * 60; // 25 minutes in seconds
+            var display = document.getElementById('timer');
+            var startButton = document.getElementById('startButton');
+
+            if (!timerRunning) {
+                timerInterval = setInterval(function () {
+                    var minutes = Math.floor(duration / 60);
+                    var seconds = duration % 60;
+
+                    display.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                    if (--duration < 0) {
+                        clearInterval(timerInterval);
+                        display.textContent = 'Time is up!';
+                        startButton.textContent = 'Start Timer';
+                        timerRunning = false;
+                    }
+                }, 1000);
+
+                startButton.textContent = 'Reset Timer';
+                timerRunning = true;
+            } else {
+                clearInterval(timerInterval);
+                display.textContent = '25:00';
+                startButton.textContent = 'Start Timer';
+                timerRunning = false;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="topnav">
+        <a href="home.html">Home</a>
+        <a class="active" href='timer.html'>Timer</a>
+        <a href="todo.html">To-do</a>
+        <a href="gracal.html">Grade Calculator</a>
+        <a href="custom.html">Customise</a>
+    </div>
+    <div id="timer-container">
+        <div id="timer" CLASS="timer">25:00</div>
+        <button id="startButton" onclick="startTimer()" class="button">Start Timer</button>
+        <img src="output-onlinegiftools.gif" alt="Dino" class="center">
+    </div>
+</body>
+
+</html>
+
+</body>
+
+</html>
